@@ -8,4 +8,4 @@ app = flask.Flask(__name__)
 
 @app.route("/signup")
 def route_signup():
-    return "Sign up pls"
+    return flask.render_template("signup.html")
