@@ -1,0 +1,11 @@
+{
+  "name": "radian-transfer",
+  "version": "0.1.0",
+  "description": "Peer-to-peer cash transfer using Stripe",
+  "author": "Radian LLC <contact+transfer@radian.codes>",
+  "license": "MIT",
+  "private": true,
+  "devDependencies": {
+    "tailwindcss": "^3.4.4"
+  }
+}
