@@ -6,6 +6,6 @@ import psycopg2
 app = flask.Flask(__name__)
 
 
-@app.route("/signup")
-def route_signup():
-    return flask.render_template("signup.html")
+@app.route("/<path:path>")
+def route_signup(path: str):
+    return flask.render_template(path + ".html")
