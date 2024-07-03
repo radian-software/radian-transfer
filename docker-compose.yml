@@ -1,7 +1,26 @@
+volumes:
+  db: {}
+
 services:
   db:
     image: "postgres:16-alpine"
-    restart: always
+    restart: unless-stopped
     shm_size: 125mb
     environment:
+      POSTGRES_USER: admin
       POSTGRES_PASSWORD: password
+      POSTGRES_DB: transfer
+      PGDATA: /var/lib/postgresql/data
+    volumes:
+      - db:/var/lib/postgresql/data
+  migrate:
+    image: "amacneil/dbmate:2"
+    entrypoint: []
+    command: ["tail", "-f", "/dev/null"]
+    environment:
+      DATABASE_URL: "postgres://admin:password@db:5432/transfer?sslmode=disable"
+      DBMATE_MIGRATIONS_DIR: /dbmate/migrations
+      DBMATE_SCHEMA_FILE: /dbmate/schema.sql
+    stop_signal: kill
+    volumes:
+      - ./db:/dbmate
