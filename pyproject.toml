@@ -1,0 +1,18 @@
+[tool.poetry]
+name = "radian-transfer"
+version = "0.1.0"
+description = "Peer-to-peer cash transfer using Stripe"
+authors = ["Radian LLC <contact+transfer@radian.codes>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.10"
+flask = "^3.0.3"
+gunicorn = "^22.0.0"
+flask-login = "^0.6.3"
+flask-limiter = "^3.7.0"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
