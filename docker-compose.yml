@@ -26,3 +26,17 @@ services:
       - ./db:/dbmate
     # Customize UID & GID in .env for your machine
     user: "${UID:-1000}:${GID:-1000}"
+  server:
+    build: .
+    command: ["flask", "run", "-h", "0.0.0.0"]
+    environment:
+      FLASK_APP: radian_transfer.server
+      FLASK_DEBUG: "1"
+    volumes:
+      - .:/src
+    depends_on:
+      - db
+    ports:
+      - "127.0.0.1:5000:5000"
+    # Customize UID & GID in .env for your machine
+    user: "${UID:-1000}:${GID:-1000}"
