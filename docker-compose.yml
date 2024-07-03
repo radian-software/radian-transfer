@@ -24,3 +24,5 @@ services:
     stop_signal: kill
     volumes:
       - ./db:/dbmate
+    # Customize UID & GID in .env for your machine
+    user: "${UID:-1000}:${GID:-1000}"
