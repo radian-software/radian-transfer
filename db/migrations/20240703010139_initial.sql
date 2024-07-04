@@ -1,7 +1,7 @@
 -- migrate:up
 
 CREATE TABLE customers (
-  customer_uid UUID PRIMARY KEY,
+  customer_uid UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 
   -- name that can be used to login, can be set to anything by the
   -- user, or null if they do not want a separate login name
@@ -48,7 +48,7 @@ CREATE TABLE customers (
   require_two_factors BOOL,
 
   -- when was the account created
-  created_ts TIMESTAMP WITH TIME ZONE,
+  created_ts TIMESTAMP WITH TIME ZONE DEFAULT now(),
 
   -- when was the last successful login session for the account
   successful_login_ts TIMESTAMP WITH TIME ZONE,
@@ -68,33 +68,36 @@ CREATE TABLE customers (
   shareable_account_id VARCHAR(64),
 
   -- when was the account deleted
-  deleted_ts TIMESTAMP WITH TIME ZONE
+  deleted_ts TIMESTAMP WITH TIME ZONE,
+
+  -- used for flask-login
+  customer_uid_for_auth UUID DEFAULT gen_random_uuid()
 
 );
 
 CREATE TABLE friends (
-  relation_uid UUID PRIMARY KEY,
+  relation_uid UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 
   friender_uid UUID REFERENCES customers NOT NULL,
   friendee_uid UUID REFERENCES customers NOT NULL,
 
-  created_ts TIMESTAMP WITH TIME ZONE,
+  created_ts TIMESTAMP WITH TIME ZONE DEFAULT now(),
 
   -- "email_address" or "phone_number" or "account_id"
   added_method VARCHAR(32)
 );
 
 CREATE TABLE blocks (
-  block_uid UUID PRIMARY KEY,
+  block_uid UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 
   blocker_uid UUID REFERENCES customers NOT NULL,
   blockee_uid UUID REFERENCES customers NOT NULL,
 
-  created_ts TIMESTAMP WITH TIME ZONE
+  created_ts TIMESTAMP WITH TIME ZONE DEFAULT now()
 );
 
 CREATE TABLE transactions (
-  txn_id UUID PRIMARY KEY,
+  txn_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 
   sender_uid UUID REFERENCES customers NOT NULL,
   recipient_uid UUID REFERENCES customers NOT NULL,
@@ -106,7 +109,7 @@ CREATE TABLE transactions (
 
   description VARCHAR(256),
 
-  created_ts TIMESTAMP WITH TIME ZONE,
+  created_ts TIMESTAMP WITH TIME ZONE DEFAULT now(),
 
   sender_approved_ts TIMESTAMP WITH TIME ZONE,
   recipient_approved_ts TIMESTAMP WITH TIME ZONE,

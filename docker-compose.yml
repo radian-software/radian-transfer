@@ -18,25 +18,26 @@ services:
     entrypoint: []
     command: ["tail", "-f", "/dev/null"]
     environment:
-      DATABASE_URL: "postgres://admin:password@db:5432/transfer?sslmode=disable"
+      DATABASE_URL: &dsn "postgres://admin:password@db:5432/transfer?sslmode=disable"
       DBMATE_MIGRATIONS_DIR: /dbmate/migrations
       DBMATE_SCHEMA_FILE: /dbmate/schema.sql
     stop_signal: kill
     volumes:
       - ./db:/dbmate
     # Customize UID & GID in .env for your machine
-    user: "${UID:-1000}:${GID:-1000}"
+    user: &uid "${UID:-1000}:${GID:-1000}"
   server:
     build: .
     command: ["flask", "run", "-h", "0.0.0.0"]
     environment:
+      DATABASE_URL: *dsn
       FLASK_APP: radian_transfer.server
       FLASK_DEBUG: "1"
+      PYTHONUNBUFFERED: "1"
     volumes:
       - .:/src
     depends_on:
       - db
     ports:
       - "127.0.0.1:5000:5000"
-    # Customize UID & GID in .env for your machine
-    user: "${UID:-1000}:${GID:-1000}"
+    user: *uid
