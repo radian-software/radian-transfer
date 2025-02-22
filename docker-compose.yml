@@ -33,6 +33,7 @@ services:
       DATABASE_URL: *dsn
       FLASK_APP: radian_transfer.server
       FLASK_DEBUG: "1"
+      FLASK_SECRET_KEY: "fake"
       PYTHONUNBUFFERED: "1"
     volumes:
       - .:/src

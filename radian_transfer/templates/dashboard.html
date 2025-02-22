@@ -1,0 +1,15 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Dashboard</title>
+  </head>
+  <body>
+    <p>You are logged in.</p>
+    <p>Your username is: {{ current_user.username }}.</p>
+    <form method="post" action="/signout">
+      <div>{{ signout_form.csrf_token }}</div>
+      <input type="submit" value="Sign out" />
+    </form>
+  </body>
+</html>
